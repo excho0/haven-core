@@ -1,6 +1,14 @@
-# HavenCore
+<p align="center">
+  <img src="assets/havencore-icon.png" alt="HavenCore icon" width="128" />
+</p>
 
-HavenCore is a WordPress/WooCommerce plugin that provides supplier operations, fulfillment workflows, supplier/admin messaging, settings management, REST APIs, and a versioned MCP server for AI agents.
+<h1 align="center">HavenCore</h1>
+
+<p align="center"><strong>A steady home for supplier operations in WooCommerce.</strong></p>
+
+<p align="center">Supplier workflows · fulfillment · messaging · REST API · MCP for agents</p>
+
+HavenCore is an early-stage WordPress/WooCommerce plugin for managing suppliers, fulfillment, and supplier/admin communication, with REST and MCP interfaces for automation.
 
 > **Status:** Early development  
 > **Current version:** 0.0.1  
@@ -62,6 +70,7 @@ The ZIP must contain one plugin directory with `haven-core.php` at its root:
 haven-core.zip
 └── haven-core/
     ├── haven-core.php
+    ├── assets/
     ├── vendor/
     ├── src/
     ├── include/
@@ -107,6 +116,7 @@ Uninstalling the plugin removes HavenCore settings, the Supplier role, plugin-ma
 ```text
 haven-core/
 ├── haven-core.php          # WordPress plugin entry point
+├── assets/                 # HavenCore brand icon
 ├── composer.json           # PHP dependencies and autoloading
 ├── composer.lock           # Locked dependency versions
 ├── src/                    # Bootstrap, services, views, assets, and integrations
