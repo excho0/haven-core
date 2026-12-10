@@ -9,10 +9,11 @@
   </p>
 </div>
 
-HavenCore is a WordPress plugin that brings supplier operations into one place. It helps store teams manage supplier details, coordinate order fulfillment, and communicate with suppliers. REST and MCP interfaces make supported workflows available to integrations and AI agents.
-
 > [!NOTE]
 > HavenCore is in early development. Try it on a staging site first, and back up your site before installing, upgrading, or uninstalling it.
+
+> [!TIP]
+> **What is HavenCore?** A WordPress plugin for managing suppliers, coordinating order fulfillment, and communicating with suppliers. Its REST and MCP interfaces connect supported workflows to integrations and AI agents.
 
 ## The short version
 
