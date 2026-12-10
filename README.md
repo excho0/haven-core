@@ -1,92 +1,48 @@
-<p align="center">
-  <img src="assets/havencore-icon.png" alt="HavenCore icon" width="128" />
-</p>
+<div align="center">
+  <img src="assets/havencore-icon.png" alt="HavenCore icon" width="112" height="112" />
+  <h1>HavenCore</h1>
+  <p><strong>A calmer way to manage suppliers and fulfillment in WooCommerce.</strong></p>
+  <p>Supplier workflows · order fulfillment · messaging · REST API · MCP for agents</p>
+  <p>
+    <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-blue.svg" alt="MIT License" /></a>
+    <img src="https://img.shields.io/badge/status-early%20development-orange" alt="Early development" />
+  </p>
+</div>
 
-<h1 align="center">HavenCore</h1>
+> [!NOTE]
+> HavenCore is in early development. Try it on a staging site first, and back up your site before installing, upgrading, or uninstalling it.
 
-<p align="center"><strong>A steady home for supplier operations in WooCommerce.</strong></p>
+> [!TIP]
+> **What is HavenCore?** A WordPress plugin for managing suppliers, coordinating order fulfillment, and communicating with suppliers. Its REST and MCP interfaces connect supported workflows to integrations and AI agents.
 
-<p align="center">Supplier workflows · fulfillment · messaging · REST API · MCP for agents</p>
+## The short version
 
-HavenCore is an early-stage WordPress/WooCommerce plugin for managing suppliers, fulfillment, and supplier/admin communication, with REST and MCP interfaces for automation.
+| Need | HavenCore helps with |
+| --- | --- |
+| Suppliers | Create, view, update, and safely remove supplier records |
+| Fulfillment | Assign suppliers to orders and track fulfillment status |
+| Communication | Keep supplier conversations and messages together |
+| Automation | Use the WordPress REST API or HavenCore's MCP endpoint |
+| Settings | Review supported options and their schema before changing them |
 
-> **Status:** Early development  
-> **Current version:** 0.0.1  
-> **Default development branch:** `dev`
+## Get started
 
-## What HavenCore Provides
+### What you'll need
 
-- Supplier management:
-  - List suppliers
-  - Get supplier details
-  - Create, update, and delete suppliers
-  - Safety checks before deletion
-- Supplier order fulfillment:
-  - View supplier assignments
-  - Reassign suppliers
-  - Reset fulfillment state
-  - Confirm fulfillment and tracking
-- Supplier/admin messaging:
-  - Conversations
-  - Messages
-  - Read/unread state
-  - Conversation deletion for administrators
-- HavenCore settings:
-  - Read and update settings
-  - Retrieve the settings schema and field metadata
-- WordPress lifecycle management:
-  - Creates the Supplier role on activation
-  - Creates required plugin pages
-  - Creates/updates HavenCore database tables
-  - Flushes rewrite rules
-- REST API and MCP integration for automation agents
+- WordPress and WooCommerce
+- PHP and the extensions required by WordPress, WooCommerce, and the plugin dependencies
+- A WordPress account with the capabilities required for the task
 
-## Requirements
+### Install from a ZIP
 
-- WordPress
-- WooCommerce
-- PHP with the extensions required by WordPress, WooCommerce, and the Composer dependencies
-- A WordPress user with the appropriate capabilities for the requested operation
+1. In WordPress, open **Plugins → Add New → Upload Plugin**.
+2. Upload the HavenCore ZIP and install it.
+3. Make sure WooCommerce is active, then activate HavenCore.
+4. Open **HavenCore → Settings** and review the available options.
 
-The plugin ships with its Composer dependencies in `vendor/`. If you are installing from source and `vendor/autoload.php` is missing, run:
+A distributable ZIP should contain one `haven-core/` folder with `haven-core.php` and `vendor/` inside it. The repository's `vendor/` directory includes Composer dependencies.
 
-```bash
-composer install --no-dev --optimize-autoloader
-```
-
-For development, install all dependencies:
-
-```bash
-composer install
-```
-
-## Installation
-
-### From a ZIP file
-
-The ZIP must contain one plugin directory with `haven-core.php` at its root:
-
-```text
-haven-core.zip
-└── haven-core/
-    ├── haven-core.php
-    ├── assets/
-    ├── vendor/
-    ├── src/
-    ├── include/
-    ├── db/
-    └── composer.json
-```
-
-In WordPress:
-
-1. Go to **Plugins → Add New → Upload Plugin**.
-2. Upload `haven-core.zip`.
-3. Install and activate the plugin.
-4. Confirm that WooCommerce is active.
-5. Open **HavenCore → Settings** and review the configuration.
-
-### From Git
+### Install from Git
 
 ```bash
 cd wp-content/plugins
@@ -97,259 +53,79 @@ composer install --no-dev --optimize-autoloader
 
 Then activate HavenCore from the WordPress admin.
 
-## Activation and Deactivation
+## Connect an MCP client
 
-When HavenCore is activated, it:
-
-- Creates the `supplier` role if it does not exist.
-- Creates the Goodbye, Supplier Portal, Place Order, and Account Security pages when needed.
-- Installs HavenCore database tables.
-- Publishes the plugin-managed pages.
-- Flushes WordPress rewrite rules.
-
-When it is deactivated, the plugin-managed pages are moved to draft and rewrite rules are flushed.
-
-Uninstalling the plugin removes HavenCore settings, the Supplier role, plugin-managed pages, supplier order metadata, and HavenCore database data. Treat uninstall as a destructive operation and back up the site first.
-
-## Project Structure
-
-```text
-haven-core/
-├── haven-core.php          # WordPress plugin entry point
-├── assets/                 # HavenCore brand icon
-├── composer.json           # PHP dependencies and autoloading
-├── composer.lock           # Locked dependency versions
-├── src/                    # Bootstrap, services, views, assets, and integrations
-├── include/                # Namespaced PHP classes and MCP implementation
-├── db/                     # Database migrations and seeds
-├── vendor/                 # Composer dependencies included in distributable builds
-├── phinx.php               # Development migration configuration
-└── README.md
-```
-
-Business logic should live in services and domain classes. REST and MCP handlers should validate input, enforce capabilities, call the appropriate service, and return structured results.
-
-## REST API
-
-HavenCore registers REST API namespaces including:
-
-- `hc/v1`
-- `hc/v1/suppliers`
-- `hc/v1/communications`
-- `hc/v1/customers`
-
-Refer to the implementation in `src/` for the current endpoint contracts and permission callbacks.
-
-## MCP Server
-
-HavenCore exposes a versioned MCP HTTP server.
-
-Default endpoint:
+The default endpoint is:
 
 ```text
 https://YOUR-SITE.example/wp-json/havencore/mcp/v1
 ```
 
-The namespace can be customized with the `havencore_mcp_rest_namespace` filter.
-
-Internal server metadata:
-
-- Server ID: `havencore-mcp-v1`
-- Namespace: `havencore/mcp`
-- Route version: `v1`
-
-### Authentication
-
-For development and server-to-server use, authenticate with a WordPress Application Password:
+Authenticate with a WordPress Application Password over HTTPS:
 
 ```http
 Authorization: Basic BASE64(username:application-password)
 ```
 
-Use HTTPS in production. Never commit Application Passwords, API keys, or other credentials to the repository.
+Never commit or share Application Passwords, API keys, or other credentials. The namespace can be customized with the `havencore_mcp_rest_namespace` filter.
 
-### MCP Ability Groups
+### Available workflow groups
 
-#### Suppliers
+- **Suppliers:** list, view, create, update, and delete
+- **Orders:** view assignments, reassign suppliers, and manage fulfillment
+- **Messaging:** list conversations, send messages, and manage read state
+- **Settings:** read or update settings and retrieve the settings schema
 
-- `havencore/suppliers-list`
-- `havencore/supplier-get`
-- `havencore/supplier-create`
-- `havencore/supplier-update`
-- `havencore/supplier-delete`
+The exact REST routes, MCP abilities, and permissions can change during development; check the implementation under `src/` and `include/` for the current contracts. Supplier deletion includes safeguards when unfulfilled orders are assigned.
 
-Supplier deletion is protected: a non-force delete is blocked when the supplier has non-fulfilled assigned orders. The failure payload includes the reason and pending fulfillment order IDs.
+## What happens when you activate it?
 
-#### Messaging
-
-- `havencore/conversations-list`
-- `havencore/conversation-create`
-- `havencore/conversation-messages-list`
-- `havencore/conversation-message-create`
-- `havencore/conversation-mark-read`
-- `havencore/conversation-delete` (administrator)
-
-#### Orders
-
-- `havencore/order-suppliers-get` (administrator)
-- `havencore/order-supplier-reassign` (administrator)
-- `havencore/order-fulfillment-reset` (administrator)
-- `havencore/order-fulfillment-confirm` (supplier)
-- `havencore/supplier-assigned-orders-list` (supplier)
-
-#### Settings
-
-- `havencore/settings-get`
-- `havencore/settings-update`
-- `havencore/settings-schema-get`
-
-Agents should call `settings-schema-get` before changing unfamiliar settings. It provides field-level metadata, defaults, and guidance for supported settings.
-
-## Agent Instructions
-
-This section is intended for AI agents and MCP clients integrating with HavenCore.
-
-### Operating principles
-
-1. **Authenticate first.** Confirm that the current WordPress user has the required role and capabilities.
-2. **Use least privilege.** Use supplier-level operations for supplier workflows and administrator-level operations only when necessary.
-3. **Read before writing.** Retrieve the current supplier, order, conversation, or setting before changing it.
-4. **Validate identifiers.** Confirm supplier IDs, order IDs, conversation IDs, and tracking data before executing a mutation.
-5. **Use the settings schema.** Do not guess setting keys or value types.
-6. **Prefer structured outputs.** Preserve IDs, statuses, error codes, and pending-action lists in the agent's response.
-7. **Explain side effects.** Tell the user when an action changes orders, sends messages, changes settings, or modifies site data.
-8. **Confirm destructive actions.** Ask for explicit confirmation before deleting suppliers, deleting conversations, resetting fulfillment, or performing bulk changes.
-9. **Do not expose secrets.** Never return Application Passwords, tokens, encrypted settings, or private customer data unless the user is authorized to see it.
-10. **Fail safely.** If a precondition fails, stop and report the exact reason instead of forcing the operation.
-
-### Recommended workflows
-
-#### Create or update a supplier
-
-1. Call `havencore/suppliers-list` or `havencore/supplier-get` to check for duplicates.
-2. Validate required supplier fields.
-3. Call `havencore/supplier-create` or `havencore/supplier-update`.
-4. Report the resulting supplier ID and status.
-5. If the operation fails, preserve the structured validation errors.
-
-#### Delete a supplier
-
-1. Retrieve the supplier and its assigned orders.
-2. Check whether any assigned orders are not fulfilled.
-3. If pending fulfillment exists, do not force deletion automatically.
-4. Explain the blocking order IDs to the user.
-5. Request explicit confirmation before any force-delete option is used.
-
-#### Fulfill an order
-
-1. Retrieve the supplier/order assignment.
-2. Confirm that the acting user is authorized for the supplier or administrator workflow.
-3. Validate tracking information and fulfillment state.
-4. Call the appropriate fulfillment operation.
-5. Report the new fulfillment status and any customer notification side effects.
-
-#### Change settings
-
-1. Call `havencore/settings-schema-get`.
-2. Call `havencore/settings-get`.
-3. Present the proposed change and its effect.
-4. Call `havencore/settings-update` only after the value has been validated.
-5. Re-read the settings after the update when confirmation is important.
-
-#### Messaging
-
-1. Locate or create the correct conversation.
-2. Verify the recipient and relevant order/supplier context.
-3. Send only the minimum necessary information.
-4. Return the conversation and message IDs.
-5. Never include credentials, payment secrets, or unnecessary customer data.
-
-## Permissions
-
-At a high level:
-
-- Administrator tools require capabilities such as `manage_options` and/or `manage_woocommerce`.
-- Supplier tools require an authenticated user in the relevant supplier workflow.
-- Exact permission checks are defined in the REST and MCP implementation and are authoritative over this document.
+HavenCore creates the Supplier role when needed, sets up its database tables, and creates the plugin-managed pages. Deactivating it moves those pages to draft. **Uninstalling is destructive:** it removes HavenCore settings, role, managed pages, order metadata, and database data. Back up the site before uninstalling.
 
 ## Development
 
-Install dependencies:
-
 ```bash
 composer install
-```
-
-Run database migrations:
-
-```bash
 composer migrate
 ```
 
-Roll back migrations during development:
+To roll back migrations in a development environment:
 
 ```bash
 composer migrate:rollback
 ```
 
-Keep database changes in `db/migrations`. Keep MCP abilities grouped by domain and version. Keep outputs machine-readable and backward-compatible where possible.
+Keep database changes in `db/migrations`. MCP abilities are grouped by domain; keep outputs structured and compatible where possible.
+
+## Project map
+
+| Path | What's inside |
+| --- | --- |
+| `haven-core.php` | WordPress plugin entry point |
+| `src/` | Bootstrap, services, views, assets, and integrations |
+| `include/` | PHP classes and MCP implementation |
+| `db/` | Database migrations and seeds |
+| `assets/` | HavenCore brand icon |
+| `vendor/` | Composer dependencies included in distributable builds |
 
 ## Troubleshooting
 
-### MCP tools are not visible
+**MCP tools aren't showing up?** Check the endpoint, confirm the plugin is active and the WordPress user is authenticated, then reload the MCP client.
 
-- Confirm the MCP endpoint is correct.
-- Confirm the WordPress user is authenticated.
-- Confirm the plugin is active.
-- Reload the MCP client/session after code changes.
-- Confirm the ability is registered in the current MCP registry.
+**Composer reports a missing autoloader?** Confirm `vendor/autoload.php` exists. Run `composer install`, or install a ZIP that includes `vendor/`.
 
-### Composer autoloader error
+**Getting an authentication or permission error?** Check the Application Password, user role, and the capabilities required for that operation.
 
-Verify that `vendor/autoload.php` exists inside the plugin directory. If it does not, run Composer or install a distributable ZIP that includes `vendor/`.
+**Need deployment or hosting guidance?** See the [Hostinger and AI Agent runbook](docs/HOSTINGER_AI_RUNBOOK.md) and the [Windows Codex setup guide](docs/SETUP_HOSTINGER_MCP_WINDOWS.md).
 
-### Authentication or permission error
+## Help improve HavenCore
 
-- Verify the Application Password.
-- Verify the WordPress user role.
-- Verify the required capability for the requested operation.
-- Check whether the operation is administrator-only.
+Bug reports and pull requests are welcome. Include your WordPress and WooCommerce versions, the operation you tried, and relevant **redacted** logs. Leave out credentials, account details, and private customer data.
 
-### Route mismatch
-
-The default MCP endpoint is:
-
-```text
-/wp-json/havencore/mcp/v1
-```
-
-If a custom namespace filter is enabled, use the customized namespace instead.
-
-## Hostinger and AI Agent Operations
-
-For SSH setup, safe deployment, key management, Hostinger paths, MCP configuration, backups, approvals, and maintenance procedures, see [`docs/HOSTINGER_AI_RUNBOOK.md`](docs/HOSTINGER_AI_RUNBOOK.md).\n\nFor Windows Codex setup with Hostinger MCP/API, see [`docs/SETUP_HOSTINGER_MCP_WINDOWS.md`](docs/SETUP_HOSTINGER_MCP_WINDOWS.md) and the credential-free [`docs/HOSTINGER_MCP_CODEX_WINDOWS.toml`](docs/HOSTINGER_MCP_CODEX_WINDOWS.toml) template.
-
-## Release Checklist
-
-Before distributing HavenCore:
-
-- [ ] Test installation on a clean WordPress site.
-- [ ] Confirm WooCommerce is active.
-- [ ] Confirm `vendor/autoload.php` is included.
-- [ ] Test activation, deactivation, and uninstall behavior.
-- [ ] Test database installation and upgrade paths.
-- [ ] Test administrator and supplier permissions.
-- [ ] Test all destructive-operation safeguards.
-- [ ] Test the MCP endpoint with an Application Password.
-- [ ] Confirm no secrets or private credentials are included.
-- [ ] Create a version tag and GitHub Release.
-- [ ] Attach a clean plugin ZIP to the Release.
-- [ ] Update the version in `haven-core.php`.
+Before a release, the project should be checked on a clean WordPress site, including activation, database upgrades, permissions, destructive-operation safeguards, and the MCP endpoint.
 
 ## License
 
-HavenCore's original project code is released under the [MIT License](LICENSE). Third-party libraries and bundled assets retain their own licenses; check their notices before redistributing them.
-
-## Maintainer
+HavenCore's original project code is released under the [MIT License](LICENSE). Third-party libraries and bundled assets retain their own licenses; check their notices before redistribution.
 
 Maintained by [@excho0](https://github.com/excho0).
