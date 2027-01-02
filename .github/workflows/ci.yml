@@ -1,0 +1,45 @@
+name: HavenCore CI
+on:
+  push:
+    branches: [dev, 'ci/**']
+  pull_request:
+    branches: [dev]
+  workflow_dispatch:
+concurrency:
+  group: ci-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+permissions:
+  contents: read
+jobs:
+  php:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+      - uses: shivammathur/setup-php@c91f2a269170e088f7ac26baf75b2ed61772ce8a # v2
+        with:
+          php-version: latest
+          tools: composer
+      - name: PHP syntax check (all plugin files outside vendor/)
+        run: |
+          php -v | head -1
+          fail=0
+          while IFS= read -r -d '' f; do php -l "$f" >/dev/null || { echo "::error file=$f::php -l failed"; fail=1; }; done \
+            < <(find . -name '*.php' -not -path './vendor/*' -not -path './.git/*' -print0)
+          exit $fail
+      - name: Composer validate
+        run: composer validate --no-check-publish
+      # Advisories in locked packages are reported, not gating: the build health
+      # signal stays readable while upgrades are reviewed separately.
+      - name: Composer audit (report only)
+        continue-on-error: true
+        run: composer audit --locked
+      # vendor/ is committed with dev packages (phinx), so install with dev and
+      # compare package files; vendor/composer/* and vendor/autoload.php are
+      # regenerated per Composer version and checkout ref, so they are skipped.
+      - name: Committed vendor/ matches composer.lock
+        run: |
+          composer install --no-interaction --no-progress --prefer-dist --no-scripts
+          drift=$(git status --porcelain -- vendor ':!vendor/composer' ':!vendor/autoload.php')
+          if [ -n "$drift" ]; then echo "$drift" | head -50; echo "::error::vendor/ differs from composer.lock"; exit 1; fi
+          echo "vendor/ packages match composer.lock"
